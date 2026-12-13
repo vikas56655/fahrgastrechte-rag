@@ -133,3 +133,18 @@ def test_evaluation_report(index, embedder):
     assert 0 <= report["retrieval"]["mrr"] <= 1
     assert report["answers"]["correct_abstention_rate"] is not None
     assert "| hit@1 |" in evaluate.to_markdown(report)
+
+
+def test_rate_limiter_and_retry_delay(monkeypatch):
+    from fahrgast import models
+
+    slept = []
+    monkeypatch.setattr(models.time, "sleep", lambda s: slept.append(s))
+    limiter = models.RateLimiter(per_minute=3)
+    limiter.wait(2)
+    limiter.sent[0] = (limiter.sent[0][0] - 61, 2)  # pretend the first call was a minute ago
+    limiter.wait(2)
+    assert slept == []
+    err = Exception("429 RESOURCE_EXHAUSTED ... Please retry in 56.0093s.")
+    assert models._retry_delay(err) == pytest.approx(58.0093)
+    assert models._retry_delay(ValueError("bad input")) is None

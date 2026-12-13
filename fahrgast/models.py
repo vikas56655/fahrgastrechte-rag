@@ -52,8 +52,58 @@ class HashingEmbedder:
         return _normalise(out)
 
 
+class RateLimiter:
+    """Sliding-window limiter: at most ``per_minute`` units in any 60 seconds.
+
+    The Gemini free tier counts every text in an embedding batch as one request
+    (100 per minute for embeddings at the time of writing) and allows only a few
+    generation calls per minute, so calls are paced instead of failing.
+    """
+
+    def __init__(self, per_minute: int):
+        self.per_minute = max(1, per_minute)
+        self.sent: list[tuple[float, int]] = []
+
+    def wait(self, units: int = 1) -> None:
+        units = min(units, self.per_minute)
+        while True:
+            now = time.monotonic()
+            self.sent = [(t, n) for t, n in self.sent if now - t < 60]
+            used = sum(n for _, n in self.sent)
+            if used + units <= self.per_minute:
+                self.sent.append((now, units))
+                return
+            time.sleep(max(0.5, 60 - (now - self.sent[0][0]) + 0.5))
+
+
+def _retry_delay(exc: Exception) -> float | None:
+    """Seconds to wait if ``exc`` is a rate-limit error, else None."""
+    text = str(exc)
+    if "429" not in text and "RESOURCE_EXHAUSTED" not in text:
+        return None
+    match = re.search(r"retry in ([\d.]+)s|'retryDelay': '(\d+)s'", text)
+    seconds = float(next(g for g in match.groups() if g)) if match else 60.0
+    return seconds + 2
+
+
+def _call_with_retry(fn, attempts: int = 6):
+    for attempt in range(attempts):
+        try:
+            return fn()
+        except Exception as exc:
+            delay = _retry_delay(exc)
+            if delay is None or attempt == attempts - 1:
+                raise
+            print(f"  rate limit reached, waiting {delay:.0f}s …", flush=True)
+            time.sleep(delay)
+
+
+EMBED_LIMIT = RateLimiter(int(os.environ.get("GEMINI_EMBED_PER_MINUTE", "90")))
+CHAT_LIMIT = RateLimiter(int(os.environ.get("GEMINI_CHAT_PER_MINUTE", "8")))
+
+
 class GeminiEmbedder:
-    def __init__(self, model: str = DEFAULT_EMBED_MODEL, batch_size: int = 50, dim: int | None = 768):
+    def __init__(self, model: str = DEFAULT_EMBED_MODEL, batch_size: int = 20, dim: int | None = 768):
         from google import genai
 
         self.client = genai.Client()  # reads GEMINI_API_KEY from the environment
@@ -72,15 +122,13 @@ class GeminiEmbedder:
         vectors = []
         for start in range(0, len(texts), self.batch_size):
             batch = texts[start : start + self.batch_size]
-            for attempt in range(4):
-                try:
-                    result = self.client.models.embed_content(model=self.model, contents=batch, config=config)
-                    break
-                except Exception:  # rate limits on the free tier: back off and retry
-                    if attempt == 3:
-                        raise
-                    time.sleep(2**attempt * 5)
+            EMBED_LIMIT.wait(len(batch))
+            result = _call_with_retry(
+                lambda batch=batch: self.client.models.embed_content(model=self.model, contents=batch, config=config)
+            )
             vectors.extend(e.values for e in result.embeddings)
+            if len(texts) > self.batch_size:
+                print(f"  embedded {min(start + self.batch_size, len(texts))}/{len(texts)} chunks", flush=True)
         return _normalise(np.asarray(vectors, dtype=np.float32))
 
 
@@ -95,10 +143,13 @@ class GeminiLLM:
     def generate(self, system: str, prompt: str) -> str:
         from google.genai import types
 
-        response = self.client.models.generate_content(
-            model=self.model,
-            contents=prompt,
-            config=types.GenerateContentConfig(system_instruction=system, temperature=0.0),
+        CHAT_LIMIT.wait()
+        response = _call_with_retry(
+            lambda: self.client.models.generate_content(
+                model=self.model,
+                contents=prompt,
+                config=types.GenerateContentConfig(system_instruction=system, temperature=0.0),
+            )
         )
         return (response.text or "").strip()
 
