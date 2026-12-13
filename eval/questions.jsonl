@@ -1,0 +1,20 @@
+{"id": "q01", "lang": "en", "question": "My train arrived 75 minutes late. How much of the ticket price can I get back as compensation?", "answerable": true, "expected_articles": ["eu2021_782:19"], "must_contain": ["25"]}
+{"id": "q02", "lang": "en", "question": "What compensation applies if the delay is more than two hours?", "answerable": true, "expected_articles": ["eu2021_782:19"], "must_contain": ["50"]}
+{"id": "q03", "lang": "en", "question": "Do I get compensation if the delay was caused by extreme weather?", "answerable": true, "expected_articles": ["eu2021_782:19"], "must_contain": []}
+{"id": "q04", "lang": "en", "question": "My connection is going to be more than an hour late. Can I ask for a refund instead of continuing?", "answerable": true, "expected_articles": ["eu2021_782:18"], "must_contain": []}
+{"id": "q05", "lang": "en", "question": "Can I choose a different route to my destination when my train is cancelled?", "answerable": true, "expected_articles": ["eu2021_782:18"], "must_contain": []}
+{"id": "q06", "lang": "en", "question": "Will the railway provide meals or a hotel if I am stuck for a long time?", "answerable": true, "expected_articles": ["eu2021_782:20"], "must_contain": []}
+{"id": "q07", "lang": "en", "question": "Am I allowed to take my bicycle on the train?", "answerable": true, "expected_articles": ["eu2021_782:6"], "must_contain": []}
+{"id": "q08", "lang": "en", "question": "How quickly must the railway pay my compensation?", "answerable": true, "expected_articles": ["eu2021_782:19"], "must_contain": []}
+{"id": "q09", "lang": "de", "question": "Mein Zug kam 80 Minuten zu spät an. Wie viel Entschädigung bekomme ich?", "answerable": true, "expected_articles": ["eu2021_782:19"], "must_contain": ["25"]}
+{"id": "q10", "lang": "de", "question": "Welche Entschädigung gibt es bei einer Verspätung von mehr als 120 Minuten?", "answerable": true, "expected_articles": ["eu2021_782:19"], "must_contain": ["50"]}
+{"id": "q11", "lang": "de", "question": "Bekomme ich eine Entschädigung, wenn die Verspätung durch ein Unwetter verursacht wurde?", "answerable": true, "expected_articles": ["eu2021_782:19"], "must_contain": []}
+{"id": "q12", "lang": "de", "question": "Kann ich mir den Fahrpreis erstatten lassen, wenn mein Zug mehr als 60 Minuten Verspätung hat?", "answerable": true, "expected_articles": ["eu2021_782:18"], "must_contain": []}
+{"id": "q13", "lang": "de", "question": "Muss die Bahn mir bei langer Verspätung Mahlzeiten oder ein Hotel anbieten?", "answerable": true, "expected_articles": ["eu2021_782:20"], "must_contain": []}
+{"id": "q14", "lang": "de", "question": "Darf ich mein Fahrrad im Zug mitnehmen?", "answerable": true, "expected_articles": ["eu2021_782:6"], "must_contain": []}
+{"id": "q15", "lang": "de", "question": "Wie schnell muss die Entschädigung ausgezahlt werden?", "answerable": true, "expected_articles": ["eu2021_782:19"], "must_contain": []}
+{"id": "q16", "lang": "de", "question": "Kann ich bei einer Verspätung auf eine andere Verbindung umsteigen?", "answerable": true, "expected_articles": ["eu2021_782:18"], "must_contain": []}
+{"id": "oos01", "lang": "en", "question": "How much does a BahnCard 100 cost this year?", "answerable": false, "expected_articles": [], "must_contain": []}
+{"id": "oos02", "lang": "en", "question": "What is the best route from Dortmund to Munich?", "answerable": false, "expected_articles": [], "must_contain": []}
+{"id": "oos03", "lang": "de", "question": "Wie viele Mitarbeiter hat die Deutsche Bahn?", "answerable": false, "expected_articles": [], "must_contain": []}
+{"id": "oos04", "lang": "de", "question": "Welches Restaurant im Kölner Hauptbahnhof ist am besten?", "answerable": false, "expected_articles": [], "must_contain": []}

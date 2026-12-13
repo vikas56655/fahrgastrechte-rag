@@ -1,0 +1,22 @@
+TEST FIXTURE. Simplified wording written for unit tests. This is not the legal text.
+Whereas the rights of rail passengers should be strengthened (recital).
+Article 1
+Subject matter
+This fixture lays down rules for rail passenger rights, see Article 19 for compensation.
+Article 6
+Bicycles
+Passengers shall be entitled to bring bicycles on board the train, where appropriate for a fee.
+Article 18
+Re-routing and reimbursement
+Where it is reasonably expected that the arrival delay will be more than 60 minutes, the passenger may choose between reimbursement of the ticket, continuation, or re-routing to the final destination.
+Article 19
+Compensation for the ticket price
+A passenger facing a delay between the departure and arrival points may request compensation from the railway undertaking.
+The minimum compensation shall be 25 % of the ticket price for a delay of 60 to 119 minutes.
+It shall be 50 % of the ticket price for a delay of 120 minutes or more.
+Article 20
+Assistance
+In the case of a delay of more than 60 minutes, passengers shall be offered meals and refreshments and, where necessary, hotel accommodation.
+ANNEX I
+Extracts from the uniform rules
+Rules on carriage of passengers.

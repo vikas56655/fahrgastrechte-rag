@@ -1,0 +1,12 @@
+TESTDATEI. Vereinfachter Wortlaut für Unit-Tests. Dies ist nicht der Gesetzestext.
+Artikel 6
+Fahrräder
+Fahrgäste sind berechtigt, Fahrräder im Zug mitzunehmen, gegebenenfalls gegen ein Entgelt.
+Artikel 19
+Fahrpreisentschädigung
+Ein Fahrgast, der eine Verspätung erleidet, kann vom Eisenbahnunternehmen eine Entschädigung verlangen.
+Die Mindestentschädigung beträgt 25 % des Fahrpreises bei einer Verspätung von 60 bis 119 Minuten.
+Sie beträgt 50 % des Fahrpreises bei einer Verspätung von 120 Minuten oder mehr.
+Artikel 20
+Hilfeleistung
+Bei einer Verspätung von mehr als 60 Minuten werden den Fahrgästen Mahlzeiten und Erfrischungen sowie erforderlichenfalls eine Hotelunterbringung angeboten.
